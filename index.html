@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#F7F6F2" />
+<title>Morpho Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#F7F6F2;--ink:#0B0B0C;--muted:#76767A;--line:#E4E3DD;
+    --grad:linear-gradient(112deg,#7C3AED 0%,#3B82F6 42%,#06B6D4 74%,#EC4899 100%);
+    --sans:"Inter",system-ui,-apple-system,sans-serif;
+    --display:"Space Grotesk","Inter",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;overscroll-behavior:none;}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--sans);
+    overflow:hidden;-webkit-font-smoothing:antialiased;
+    -webkit-user-select:none;user-select:none;
+  }
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:50;transition:width .45s cubic-bezier(.2,.7,.2,1);}
+  .deck{height:100vh;height:100svh;width:100vw;position:relative;}
+  .slide{
+    position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+    padding:calc(28px + env(safe-area-inset-top)) clamp(26px,7vw,140px) calc(72px + env(safe-area-inset-bottom));
+    opacity:0;visibility:hidden;transform:translateY(14px);
+    transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1),visibility .5s;
+  }
+  .slide.active{opacity:1;visibility:visible;transform:none;}
+  .tag{font-family:var(--mono);font-size:clamp(12px,3.3vw,14px);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:clamp(20px,4.5vw,46px);}
+  .tag .dot{width:9px;height:9px;border-radius:50%;background:var(--grad);flex:none;}
+  h1{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:1.02;}
+  .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .sub{color:var(--muted);font-size:clamp(16px,4.4vw,23px);line-height:1.5;max-width:54ch;margin-top:clamp(20px,5vw,38px);}
+  .stripe{height:6px;width:130px;background:var(--grad);border-radius:4px;margin-bottom:clamp(24px,5.5vw,44px);}
+  .brandbar{position:absolute;top:calc(26px + env(safe-area-inset-top));left:clamp(26px,7vw,140px);right:clamp(26px,7vw,140px);display:flex;justify-content:space-between;font-family:var(--mono);font-size:clamp(11px,3vw,13px);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+  .brandbar .nm{display:flex;align-items:center;gap:10px;color:var(--ink);}
+  .brandbar .nm .d{width:10px;height:10px;border-radius:50%;background:var(--grad);}
+  .huge{font-size:clamp(42px,12vw,120px);max-width:15ch;}
+  .big{font-size:clamp(34px,9.6vw,98px);max-width:16ch;}
+  .cta{margin-top:clamp(28px,6vw,52px);}
+  .cta .pill{background:var(--grad);color:#fff;border-radius:999px;padding:14px 26px;font-family:var(--display);font-weight:600;font-size:clamp(17px,4.8vw,28px);display:inline-block;}
+
+  #counter{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));right:26px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted);z-index:40;}
+  #dots{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:14px;z-index:45;padding:6px;}
+  .dot-i{width:9px;height:9px;border-radius:50%;background:var(--line);transition:.3s;}
+  .dot-i.on{background:var(--ink);transform:scale(1.3);}
+  #hint{position:fixed;bottom:calc(46px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--muted);z-index:40;opacity:.85;transition:opacity .6s;text-transform:uppercase;}
+  #hint.hide{opacity:0;}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="deck" id="deck">
+
+  <!-- 1 -->
+  <section class="slide active">
+    <div class="brandbar"><span class="nm"><span class="d"></span>Morpho Lab</span><span>2026</span></div>
+    <div class="stripe"></div>
+    <h1 class="huge">The lab that runs <span class="grad">experiments</span> for AI models.</h1>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide">
+    <div class="tag"><span class="dot"></span>The problem</div>
+    <h1 class="big">AI has read everything.<br/>It has <span class="grad">done nothing.</span></h1>
+    <p class="sub">Models learn what correlates — never what happens when you act. And they're out of internet to read.</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <div class="tag"><span class="dot"></span>What we do</div>
+    <h1 class="big">We run the experiments.<br/>We sell the <span class="grad">results.</span></h1>
+    <p class="sub">Designed wet-lab experiments on living human systems — co-designed to the model's training objective.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide">
+    <div class="tag"><span class="dot"></span>Why it wins</div>
+    <h1 class="big"><span class="grad">Skill-bound,</span><br/>not money-bound.</h1>
+    <p class="sub">For years this looked like a money problem — more robots, more data. It's a talent problem: a dedicated team of top wet-lab scientists who can run any experiment a model needs, and know which to run, and how to run it well.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <div class="tag"><span class="dot"></span>Business model</div>
+    <h1 class="big">Sell experiments now.<br/>Own the <span class="grad">atlas</span> later.</h1>
+    <p class="sub">Run the experiments AI labs spec today — revenue from day one. Keep the rights to the functional dataset that becomes the asset no competitor can buy.</p>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <div class="brandbar"><span class="nm"><span class="d"></span>Morpho Lab</span><span>The mission</span></div>
+    <div class="stripe"></div>
+    <h1 class="big">Make frontier AI models better at <span class="grad">biology.</span></h1>
+    <p class="sub">That's the whole company. We generate the experiments the best AI labs need — in their format, to their spec.</p>
+    <div class="cta"><span class="pill">Let's run your first dataset</span></div>
+  </section>
+
+</div>
+
+<div id="dots"></div>
+<div id="counter">01 / 06</div>
+<div id="hint">swipe →</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const dotsWrap=document.getElementById('dots');
+  const counter=document.getElementById('counter');
+  const progress=document.getElementById('progress');
+  const hint=document.getElementById('hint');
+  let i=0;
+  slides.forEach((_,n)=>{const d=document.createElement('div');d.className='dot-i'+(n===0?' on':'');d.dataset.n=n;dotsWrap.appendChild(d);});
+  const dots=[...document.querySelectorAll('.dot-i')];
+  function set(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+    counter.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+    progress.style.width=(i/(slides.length-1)*100)+'%';
+    if(i>0) hint.classList.add('hide');
+  }
+  function go(d){set(i+d);}
+  set(0);
+
+  // dots: tap to jump
+  dotsWrap.addEventListener('click',e=>{const t=e.target.closest('.dot-i');if(t){e.stopPropagation();set(+t.dataset.n);}});
+
+  // keyboard (desktop)
+  window.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1);}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1);}
+  });
+
+  // touch (mobile): swipe + tap zones
+  let sx=0,sy=0,moved=false,lastTouch=0;
+  window.addEventListener('touchstart',e=>{const t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;moved=false;},{passive:true});
+  window.addEventListener('touchmove',()=>{moved=true;},{passive:true});
+  window.addEventListener('touchend',e=>{
+    lastTouch=Date.now();
+    if(e.target.closest('.dot-i,.pill')) return;
+    const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(moved && Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)){go(dx<0?1:-1);return;}
+    if(!moved){go(t.clientX < innerWidth*0.28 ? -1 : 1);}
+  },{passive:true});
+
+  // click (desktop), guarded so it doesn't double-fire after touch
+  window.addEventListener('click',e=>{
+    if(Date.now()-lastTouch<700) return;
+    if(e.target.closest('.dot-i,.pill')) return;
+    go(e.clientX < innerWidth*0.28 ? -1 : 1);
+  });
+</script>
+</body>
+</html>

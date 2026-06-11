@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#F7F6F2" />
+<title>Morpho Lab — Minimal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#F7F6F2;--ink:#0B0B0C;--muted:#76767A;--line:#E4E3DD;
+    --grad:linear-gradient(112deg,#7C3AED 0%,#3B82F6 42%,#06B6D4 74%,#EC4899 100%);
+    --sans:"Inter",system-ui,sans-serif;
+    --display:"Space Grotesk","Inter",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;overscroll-behavior:none;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;}
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:50;transition:width .45s cubic-bezier(.2,.7,.2,1);}
+  .deck{height:100vh;height:100svh;width:100vw;position:relative;}
+  .slide{
+    position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+    padding:calc(clamp(34px,7vw,140px) + env(safe-area-inset-top)) clamp(28px,7vw,140px) calc(clamp(34px,7vw,140px) + env(safe-area-inset-bottom));
+    opacity:0;visibility:hidden;transform:translateY(16px);
+    transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),visibility .55s;
+  }
+  .slide.active{opacity:1;visibility:visible;transform:none;}
+  .tag{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:11px;margin-bottom:clamp(26px,4vw,52px);}
+  .tag .dot{width:9px;height:9px;border-radius:50%;background:var(--grad);}
+  h1{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:1.0;}
+  .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .sub{color:var(--muted);font-size:clamp(16px,1.8vw,23px);line-height:1.5;max-width:54ch;margin-top:clamp(22px,3vw,38px);}
+  .stripe{height:6px;width:150px;background:var(--grad);border-radius:4px;margin-bottom:clamp(26px,3.5vw,44px);}
+  .brandbar{position:absolute;top:clamp(28px,5vw,64px);left:clamp(34px,7vw,140px);right:clamp(34px,7vw,140px);display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+  .brandbar .nm{display:flex;align-items:center;gap:11px;color:var(--ink);}
+  .brandbar .nm .d{width:10px;height:10px;border-radius:50%;background:var(--grad);}
+  .huge{font-size:clamp(44px,9vw,128px);max-width:15ch;}
+  .big{font-size:clamp(38px,7.5vw,104px);max-width:16ch;}
+  .cta{margin-top:clamp(30px,4vw,52px);}
+  .cta .pill{background:var(--grad);color:#fff;border-radius:999px;padding:14px 26px;font-family:var(--display);font-weight:600;font-size:clamp(18px,2.1vw,28px);display:inline-block;}
+  #counter{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));right:clamp(20px,7vw,34px);font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;color:var(--muted);z-index:40;}
+  #dots{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:13px;z-index:45;padding:8px;}
+  .dot-i{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;transition:.3s;}
+  .dot-i.on{background:var(--ink);transform:scale(1.3);}
+  .arrow-z{position:fixed;top:0;bottom:0;width:20%;cursor:pointer;z-index:30;}
+  .arrow-z.l{left:0;}.arrow-z.r{right:0;}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="deck" id="deck">
+
+  <!-- 1 -->
+  <section class="slide active">
+    <div class="brandbar"><span class="nm"><span class="d"></span>Morpho Lab</span><span>2026</span></div>
+    <div class="stripe"></div>
+    <h1 class="huge">The lab that runs <span class="grad">experiments</span> for AI models.</h1>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide">
+    <div class="tag"><span class="dot"></span>The problem</div>
+    <h1 class="big">AI has read everything.<br/>It has <span class="grad">done nothing.</span></h1>
+    <p class="sub">Models learn what correlates — never what happens when you act. And they're out of internet to read.</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <div class="tag"><span class="dot"></span>What we do</div>
+    <h1 class="big">We run the experiments.<br/>We sell the <span class="grad">results.</span></h1>
+    <p class="sub">Designed wet-lab experiments on living human systems — co-designed to the model's training objective.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide">
+    <div class="tag"><span class="dot"></span>Why it wins</div>
+    <h1 class="big"><span class="grad">Skill-bound,</span><br/>not money-bound.</h1>
+    <p class="sub">For years this looked like a money problem — more robots, more data. It's a talent problem: a dedicated team of top wet-lab scientists who can run any experiment a model needs, and know which to run, and how to run it well.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <div class="tag"><span class="dot"></span>Business model</div>
+    <h1 class="big">Sell experiments now.<br/>Own the <span class="grad">atlas</span> later.</h1>
+    <p class="sub">Run the experiments AI labs spec today — revenue from day one. Keep the rights to the functional dataset that becomes the asset no competitor can buy.</p>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <div class="brandbar"><span class="nm"><span class="d"></span>Morpho Lab</span><span>The mission</span></div>
+    <div class="stripe"></div>
+    <h1 class="big">Make frontier AI models better at <span class="grad">biology.</span></h1>
+    <p class="sub">That's the whole company. We generate the experiments the best AI labs need — in their format, to their spec.</p>
+    <div class="cta"><span class="pill">Let's run your first dataset</span></div>
+  </section>
+
+</div>
+
+<div class="arrow-z l" onclick="go(-1)"></div>
+<div class="arrow-z r" onclick="go(1)"></div>
+<div id="dots"></div>
+<div id="counter">01 / 06</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const dotsWrap=document.getElementById('dots');
+  const counter=document.getElementById('counter');
+  const progress=document.getElementById('progress');
+  let i=0;
+  slides.forEach((_,n)=>{const d=document.createElement('div');d.className='dot-i'+(n===0?' on':'');d.onclick=()=>set(n);dotsWrap.appendChild(d);});
+  const dots=[...document.querySelectorAll('.dot-i')];
+  function set(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+    counter.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+    progress.style.width=(i/(slides.length-1)*100)+'%';
+  }
+  function go(d){set(i+d);}
+  set(0);
+  window.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1);}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1);}
+    if(e.key==='Home')set(0); if(e.key==='End')set(slides.length-1);
+  });
+
+  // touch (mobile): swipe to navigate
+  let sx=0,sy=0,moved=false;
+  window.addEventListener('touchstart',e=>{const t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;moved=false;},{passive:true});
+  window.addEventListener('touchmove',()=>{moved=true;},{passive:true});
+  window.addEventListener('touchend',e=>{
+    if(e.target.closest('.dot-i,.pill')) return;
+    const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(moved && Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)){go(dx<0?1:-1);}
+  },{passive:true});
+</script>
+</body>
+</html>
