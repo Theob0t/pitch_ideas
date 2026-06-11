@@ -34,7 +34,7 @@
   .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
   .sub{color:var(--muted);font-size:clamp(16px,1.8vw,23px);line-height:1.5;max-width:54ch;margin-top:clamp(22px,3vw,38px);}
   .stripe{height:6px;width:150px;background:var(--grad);border-radius:4px;margin-bottom:clamp(26px,3.5vw,44px);}
-  .brandbar{position:absolute;top:clamp(28px,5vw,64px);left:clamp(34px,7vw,140px);right:clamp(34px,7vw,140px);display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+  .brandbar{position:fixed;top:calc(clamp(28px,5vw,64px) + env(safe-area-inset-top));left:clamp(28px,7vw,140px);right:clamp(28px,7vw,140px);display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);z-index:45;}
   .brandbar .nm{display:flex;align-items:center;gap:11px;color:var(--ink);}
   .brandbar .nm .d{width:10px;height:10px;border-radius:50%;background:var(--grad);}
   .huge{font-size:clamp(44px,9vw,128px);max-width:15ch;}
@@ -51,11 +51,11 @@
 </head>
 <body>
 <div id="progress"></div>
+<div class="brandbar"><span class="nm"><span class="d"></span>Morpho Lab</span><span>2026</span></div>
 <div class="deck" id="deck">
 
   <!-- 1 -->
   <section class="slide active">
-    <div class="brandbar"><span class="nm"><span class="d"></span>Morpho Lab</span><span>2026</span></div>
     <div class="stripe"></div>
     <h1 class="huge">The lab that runs <span class="grad">experiments</span> for AI models.</h1>
   </section>
@@ -90,7 +90,6 @@
 
   <!-- 6 -->
   <section class="slide">
-    <div class="brandbar"><span class="nm"><span class="d"></span>Morpho Lab</span><span>The mission</span></div>
     <div class="stripe"></div>
     <h1 class="big">Make frontier AI models better at <span class="grad">biology.</span></h1>
     <p class="sub">That's the whole company. We generate the experiments the best AI labs need — in their format, to their spec.</p>
